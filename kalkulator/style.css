@@ -1,0 +1,124 @@
+:root{
+  --bg: #fff7fb;
+  --card: #ffffff;
+  --accent: #ff66b2;
+  --accent-2: #ff4da6;
+  --text: #333;
+  --muted: #888;
+  --shadow: 0 8px 30px rgba(255,102,178,0.12);
+  --radius: 14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(180deg,var(--bg), #fff);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 16px;
+}
+
+/* container */
+.container{
+  width:100%;
+  max-width:420px;
+  text-align:center;
+}
+
+.title{
+  margin:0 0 18px;
+  color:var(--accent);
+  font-size:22px;
+  font-weight:700;
+}
+
+/* calculator */
+.calculator{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  padding:18px;
+}
+
+/* display */
+.display{
+  background:linear-gradient(180deg,#fff,#fff);
+  border-radius:10px;
+  padding:14px;
+  text-align:right;
+  margin-bottom:14px;
+  min-height:74px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  justify-content:center;
+}
+
+.history{
+  color:var(--muted);
+  font-size:13px;
+  min-height:16px;
+  opacity:0.9;
+  text-align:right;
+}
+
+.output{
+  font-size:28px;
+  font-weight:700;
+  color:var(--text);
+  word-break:break-all;
+}
+
+/* keys */
+.keys{
+  display:grid;
+  grid-template-columns: repeat(4,1fr);
+  gap:12px;
+}
+
+.btn{
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.04);
+  padding:14px;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  transition: transform .08s ease, background .12s ease;
+  user-select:none;
+}
+
+.btn:active{ transform: translateY(2px) }
+
+.btn.op{
+  background: linear-gradient(180deg,var(--accent),var(--accent-2));
+  color:white;
+  font-weight:700;
+  border:none;
+  box-shadow: 0 6px 18px rgba(255,102,178,0.18);
+}
+
+.btn.func{
+  background:#fff5f8;
+  color:var(--accent);
+  font-weight:700;
+  border:1px solid rgba(255,102,178,0.08);
+}
+
+.btn.equals{
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white;
+  border:none;
+  font-weight:800;
+}
+
+/* responsive */
+@media (max-width:420px){
+  .output{ font-size:24px }
+  .btn{ padding:12px; font-size:15px }
+}
